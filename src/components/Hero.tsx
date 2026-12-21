@@ -8,10 +8,13 @@ import {
   Cpu,
   Sparkles,
   Volume2,
+  VolumeX,
+  Loader2,
   Copy,
   Check,
 } from 'lucide-react';
 import { copyToClipboard } from '../utils/export.js';
+import { useSpeechPlayer } from '../utils/speech.js';
 
 interface HeroProps {
   onStartTransliteration: () => void;
@@ -34,6 +37,7 @@ export const Hero: React.FC<HeroProps> = ({
 }) => {
   const [activeSampleIndex, setActiveSampleIndex] = useState(0);
   const [copied, setCopied] = useState(false);
+  const speech = useSpeechPlayer();
 
   const activeExample = PRESET_EXAMPLES[activeSampleIndex];
 
@@ -46,13 +50,7 @@ export const Hero: React.FC<HeroProps> = ({
   };
 
   const handleSpeak = () => {
-    if ('speechSynthesis' in window) {
-      window.speechSynthesis.cancel();
-      const utterance = new SpeechSynthesisUtterance(activeExample.hi);
-      utterance.lang = 'hi-IN';
-      utterance.rate = 0.9;
-      window.speechSynthesis.speak(utterance);
-    }
+    void speech.toggleSpeak('hero', activeExample.hi);
   };
 
   return (
@@ -114,7 +112,10 @@ export const Hero: React.FC<HeroProps> = ({
             {PRESET_EXAMPLES.map((ex, idx) => (
               <button
                 key={idx}
-                onClick={() => setActiveSampleIndex(idx)}
+                onClick={() => {
+                  speech.stop();
+                  setActiveSampleIndex(idx);
+                }}
                 className={`px-3 py-1 rounded-full text-xs font-medium transition-all cursor-pointer ${
                   activeSampleIndex === idx
                     ? 'bg-amber-600 text-white shadow-xs'
@@ -226,10 +227,26 @@ export const Hero: React.FC<HeroProps> = ({
                   <div className="flex items-center gap-2">
                     <button
                       onClick={handleSpeak}
-                      className="p-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:text-amber-700 dark:hover:text-amber-400 hover:bg-amber-100/70 dark:hover:bg-amber-900/40 transition-colors cursor-pointer"
-                      title="Speak Devanagari pronunciation"
+                      className={`flex items-center gap-1 px-2 py-1 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
+                        speech.isActive('hero')
+                          ? 'bg-amber-200 dark:bg-amber-900/70 text-amber-900 dark:text-amber-100'
+                          : 'text-slate-600 dark:text-slate-300 hover:text-amber-700 dark:hover:text-amber-400 hover:bg-amber-100/70 dark:hover:bg-amber-900/40'
+                      }`}
+                      title={speech.isActive('hero') ? 'Stop audio' : 'Speak Devanagari pronunciation'}
                     >
-                      <Volume2 className="w-4 h-4" />
+                      {speech.isLoading('hero') ? (
+                        <>
+                          <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                          <span>Loading</span>
+                        </>
+                      ) : speech.isPlaying('hero') ? (
+                        <>
+                          <VolumeX className="w-3.5 h-3.5 animate-pulse" />
+                          <span>Stop</span>
+                        </>
+                      ) : (
+                        <Volume2 className="w-4 h-4" />
+                      )}
                     </button>
                     <button
                       onClick={handleCopy}

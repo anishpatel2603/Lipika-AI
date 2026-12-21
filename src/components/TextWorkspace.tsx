@@ -9,6 +9,7 @@ import {
   ClipboardPaste,
   Volume2,
   VolumeX,
+  Loader2,
   FileText,
   FileCheck2,
   Pencil,
@@ -16,9 +17,10 @@ import {
   BookOpen,
   Sparkles,
 } from 'lucide-react';
-import { transliterateText, generateTTS } from '../services/api.js';
+import { transliterateText } from '../services/api.js';
 import { copyToClipboard, downloadAsTxt, downloadAsPdf, shareResult } from '../utils/export.js';
 import { saveHistoryItem } from '../utils/storage.js';
+import { useSpeechPlayer } from '../utils/speech.js';
 
 interface TextWorkspaceProps {
   initialText?: string;
@@ -47,10 +49,8 @@ export const TextWorkspace: React.FC<TextWorkspaceProps> = ({ initialText = '', 
   const [copied, setCopied] = useState(false);
   const [meaningCopied, setMeaningCopied] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
-  const [isPlayingAudio, setIsPlayingAudio] = useState(false);
-  const [isPlayingMeaningAudio, setIsPlayingMeaningAudio] = useState(false);
-  const [currentAudio, setCurrentAudio] = useState<HTMLAudioElement | null>(null);
   const [activeOutputTab, setActiveOutputTab] = useState<'both' | 'translit' | 'meaning'>('both');
+  const speech = useSpeechPlayer();
 
   React.useEffect(() => {
     if (initialText) {
@@ -113,6 +113,7 @@ export const TextWorkspace: React.FC<TextWorkspaceProps> = ({ initialText = '', 
   };
 
   const handleClear = () => {
+    speech.stop();
     setInputText('');
     setOutputText('');
     setMeaningText('');
@@ -156,85 +157,14 @@ export const TextWorkspace: React.FC<TextWorkspaceProps> = ({ initialText = '', 
     await shareResult('Hindi Transliteration & Meaning', shareBody);
   };
 
-  const handleSpeak = async () => {
+  const handleSpeak = () => {
     if (!outputText) return;
-
-    if (currentAudio) {
-      currentAudio.pause();
-      setCurrentAudio(null);
-      setIsPlayingAudio(false);
-      return;
-    }
-
-    setIsPlayingAudio(true);
-    // Try Gemini TTS endpoint first
-    try {
-      const audioUrl = await generateTTS(outputText);
-      if (audioUrl) {
-        const audio = new Audio(audioUrl);
-        setCurrentAudio(audio);
-        audio.onended = () => {
-          setIsPlayingAudio(false);
-          setCurrentAudio(null);
-        };
-        audio.onerror = () => {
-          fallbackWebSpeech(outputText, () => setIsPlayingAudio(false));
-        };
-        await audio.play();
-        return;
-      }
-    } catch (e) {
-      // fallback
-    }
-
-    fallbackWebSpeech(outputText, () => setIsPlayingAudio(false));
+    void speech.toggleSpeak('translit', outputText);
   };
 
-  const handleSpeakMeaning = async () => {
+  const handleSpeakMeaning = () => {
     if (!meaningText) return;
-
-    if (currentAudio) {
-      currentAudio.pause();
-      setCurrentAudio(null);
-      setIsPlayingMeaningAudio(false);
-      return;
-    }
-
-    setIsPlayingMeaningAudio(true);
-    try {
-      const audioUrl = await generateTTS(meaningText);
-      if (audioUrl) {
-        const audio = new Audio(audioUrl);
-        setCurrentAudio(audio);
-        audio.onended = () => {
-          setIsPlayingMeaningAudio(false);
-          setCurrentAudio(null);
-        };
-        audio.onerror = () => {
-          fallbackWebSpeech(meaningText, () => setIsPlayingMeaningAudio(false));
-        };
-        await audio.play();
-        return;
-      }
-    } catch (e) {
-      // fallback
-    }
-
-    fallbackWebSpeech(meaningText, () => setIsPlayingMeaningAudio(false));
-  };
-
-  const fallbackWebSpeech = (textToSpeak: string, onEnd: () => void) => {
-    if ('speechSynthesis' in window) {
-      window.speechSynthesis.cancel();
-      const utterance = new SpeechSynthesisUtterance(textToSpeak);
-      utterance.lang = 'hi-IN';
-      utterance.rate = 0.9;
-      utterance.onend = onEnd;
-      utterance.onerror = onEnd;
-      window.speechSynthesis.speak(utterance);
-    } else {
-      onEnd();
-    }
+    void speech.toggleSpeak('meaning', meaningText);
   };
 
   const getConfidenceBadge = (val: number) => {
@@ -464,9 +394,14 @@ export const TextWorkspace: React.FC<TextWorkspaceProps> = ({ initialText = '', 
                         <button
                           onClick={handleSpeak}
                           className="flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-semibold text-amber-800 dark:text-amber-200 bg-amber-100 dark:bg-amber-900/50 hover:bg-amber-200 dark:hover:bg-amber-900/80 transition-colors cursor-pointer"
-                          title="Listen to Hindi pronunciation"
+                          title={speech.isActive('translit') ? 'Stop audio' : 'Listen to Hindi pronunciation'}
                         >
-                          {isPlayingAudio ? (
+                          {speech.isLoading('translit') ? (
+                            <>
+                              <Loader2 className="w-3 h-3 text-amber-800 dark:text-amber-200 animate-spin" />
+                              <span>Loading</span>
+                            </>
+                          ) : speech.isPlaying('translit') ? (
                             <>
                               <VolumeX className="w-3 h-3 text-amber-800 dark:text-amber-200 animate-pulse" />
                               <span>Stop</span>
@@ -533,9 +468,14 @@ export const TextWorkspace: React.FC<TextWorkspaceProps> = ({ initialText = '', 
                           onClick={handleSpeakMeaning}
                           disabled={!meaningText}
                           className="flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-semibold text-teal-800 dark:text-teal-200 bg-teal-100 dark:bg-teal-900/50 hover:bg-teal-200 dark:hover:bg-teal-900/80 transition-colors disabled:opacity-40 cursor-pointer"
-                          title="Listen to Hindi meaning"
+                          title={speech.isActive('meaning') ? 'Stop audio' : 'Listen to Hindi meaning'}
                         >
-                          {isPlayingMeaningAudio ? (
+                          {speech.isLoading('meaning') ? (
+                            <>
+                              <Loader2 className="w-3 h-3 text-teal-800 dark:text-teal-200 animate-spin" />
+                              <span>Loading</span>
+                            </>
+                          ) : speech.isPlaying('meaning') ? (
                             <>
                               <VolumeX className="w-3 h-3 text-teal-800 dark:text-teal-200 animate-pulse" />
                               <span>Stop</span>

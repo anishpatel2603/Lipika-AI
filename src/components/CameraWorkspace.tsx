@@ -12,6 +12,7 @@ import {
   Share2,
   Volume2,
   VolumeX,
+  Loader2,
   FileText,
   FileCheck2,
   Sparkles,
@@ -23,12 +24,13 @@ import {
   Pencil,
   BookOpen,
 } from 'lucide-react';
-import { ocrExtract, transliterateText, generateTTS } from '../services/api.js';
+import { ocrExtract, transliterateText } from '../services/api.js';
 import { preprocessImage, PreprocessOptions } from '../services/imageProcessor.js';
 import { runClientOcr } from '../services/clientOcr.js';
 import { copyToClipboard, downloadAsTxt, downloadAsPdf, shareResult } from '../utils/export.js';
 import { saveHistoryItem } from '../utils/storage.js';
 import { generateSampleSignboard } from '../utils/sampleImages.js';
+import { useSpeechPlayer } from '../utils/speech.js';
 
 export const CameraWorkspace: React.FC = () => {
   // Mode: 'camera' | 'upload' | 'demo'
@@ -70,10 +72,8 @@ export const CameraWorkspace: React.FC = () => {
   // Utility states
   const [copied, setCopied] = useState(false);
   const [meaningCopied, setMeaningCopied] = useState(false);
-  const [isPlayingAudio, setIsPlayingAudio] = useState(false);
-  const [isPlayingMeaningAudio, setIsPlayingMeaningAudio] = useState(false);
-  const [currentAudio, setCurrentAudio] = useState<HTMLAudioElement | null>(null);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const speech = useSpeechPlayer();
 
   // Drag and drop state
   const [isDragging, setIsDragging] = useState(false);
@@ -321,80 +321,14 @@ export const CameraWorkspace: React.FC = () => {
     }
   };
 
-  const handleSpeak = async () => {
+  const handleSpeak = () => {
     if (!transliteratedText) return;
-
-    if (currentAudio) {
-      currentAudio.pause();
-      setCurrentAudio(null);
-      setIsPlayingAudio(false);
-      return;
-    }
-
-    setIsPlayingAudio(true);
-    try {
-      const audioUrl = await generateTTS(transliteratedText);
-      if (audioUrl) {
-        const audio = new Audio(audioUrl);
-        setCurrentAudio(audio);
-        audio.onended = () => {
-          setIsPlayingAudio(false);
-          setCurrentAudio(null);
-        };
-        audio.onerror = () => fallbackSpeak(transliteratedText, () => setIsPlayingAudio(false));
-        await audio.play();
-        return;
-      }
-    } catch (e) {
-      // fallback
-    }
-
-    fallbackSpeak(transliteratedText, () => setIsPlayingAudio(false));
+    void speech.toggleSpeak('translit', transliteratedText);
   };
 
-  const handleSpeakMeaning = async () => {
+  const handleSpeakMeaning = () => {
     if (!meaningText) return;
-
-    if (currentAudio) {
-      currentAudio.pause();
-      setCurrentAudio(null);
-      setIsPlayingMeaningAudio(false);
-      return;
-    }
-
-    setIsPlayingMeaningAudio(true);
-    try {
-      const audioUrl = await generateTTS(meaningText);
-      if (audioUrl) {
-        const audio = new Audio(audioUrl);
-        setCurrentAudio(audio);
-        audio.onended = () => {
-          setIsPlayingMeaningAudio(false);
-          setCurrentAudio(null);
-        };
-        audio.onerror = () => fallbackSpeak(meaningText, () => setIsPlayingMeaningAudio(false));
-        await audio.play();
-        return;
-      }
-    } catch (e) {
-      // fallback
-    }
-
-    fallbackSpeak(meaningText, () => setIsPlayingMeaningAudio(false));
-  };
-
-  const fallbackSpeak = (textToSpeak: string, onEnd: () => void) => {
-    if ('speechSynthesis' in window) {
-      window.speechSynthesis.cancel();
-      const utterance = new SpeechSynthesisUtterance(textToSpeak);
-      utterance.lang = 'hi-IN';
-      utterance.rate = 0.9;
-      utterance.onend = onEnd;
-      utterance.onerror = onEnd;
-      window.speechSynthesis.speak(utterance);
-    } else {
-      onEnd();
-    }
+    void speech.toggleSpeak('meaning', meaningText);
   };
 
   return (
@@ -906,9 +840,14 @@ export const CameraWorkspace: React.FC = () => {
                         <button
                           onClick={handleSpeak}
                           className="flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold text-amber-800 dark:text-amber-200 bg-amber-100 dark:bg-amber-900/50 hover:bg-amber-200 dark:hover:bg-amber-900/80 transition-colors cursor-pointer"
-                          title="Listen to pronunciation"
+                          title={speech.isActive('translit') ? 'Stop audio' : 'Listen to pronunciation'}
                         >
-                          {isPlayingAudio ? (
+                          {speech.isLoading('translit') ? (
+                            <>
+                              <Loader2 className="w-3 h-3 text-amber-800 dark:text-amber-200 animate-spin" />
+                              <span>Loading</span>
+                            </>
+                          ) : speech.isPlaying('translit') ? (
                             <>
                               <VolumeX className="w-3 h-3 text-amber-800 dark:text-amber-200 animate-pulse" />
                               <span>Stop</span>
@@ -956,9 +895,14 @@ export const CameraWorkspace: React.FC = () => {
                           onClick={handleSpeakMeaning}
                           disabled={!meaningText}
                           className="flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold text-teal-800 dark:text-teal-200 bg-teal-100 dark:bg-teal-900/50 hover:bg-teal-200 dark:hover:bg-teal-900/80 transition-colors disabled:opacity-40 cursor-pointer"
-                          title="Listen to Hindi meaning"
+                          title={speech.isActive('meaning') ? 'Stop audio' : 'Listen to Hindi meaning'}
                         >
-                          {isPlayingMeaningAudio ? (
+                          {speech.isLoading('meaning') ? (
+                            <>
+                              <Loader2 className="w-3 h-3 text-teal-800 dark:text-teal-200 animate-spin" />
+                              <span>Loading</span>
+                            </>
+                          ) : speech.isPlaying('meaning') ? (
                             <>
                               <VolumeX className="w-3 h-3 text-teal-800 dark:text-teal-200 animate-pulse" />
                               <span>Stop</span>

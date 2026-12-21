@@ -126,19 +126,23 @@ export async function chatWithAgent(
   };
 }
 
-export async function generateTTS(text: string): Promise<string | null> {
+export async function generateTTS(text: string, signal?: AbortSignal): Promise<string | null> {
   try {
     const response = await fetch('/api/tts', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ text }),
+      signal,
     });
 
     if (response.ok) {
       const data = await response.json();
       return data.audioUrl || null;
     }
-  } catch (err) {
+  } catch (err: any) {
+    if (err?.name === 'AbortError') {
+      return null;
+    }
     console.warn('TTS fetch failed:', err);
   }
   return null;

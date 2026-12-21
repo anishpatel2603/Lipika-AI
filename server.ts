@@ -8,6 +8,37 @@ import { GoogleGenAI } from '@google/genai';
 
 dotenv.config();
 
+// Audio transcription and TTS require v1beta (SDK 3.0+ defaults to v1).
+const audioAi = new GoogleGenAI({
+  apiKey: process.env.GEMINI_API_KEY,
+  apiVersion: 'v1beta',
+  httpOptions: {
+    headers: {
+      'User-Agent': 'aistudio-build',
+    },
+  },
+});
+
+function sanitizeSpeechText(raw: string, maxChars = 1000): string {
+  const cleaned = raw
+    .replace(/[•·|]+/g, ', ')
+    .replace(/\s*\n+\s*/g, '. ')
+    .replace(/\s{2,}/g, ' ')
+    .replace(/,\s*,+/g, ', ')
+    .trim();
+
+  if (cleaned.length <= maxChars) return cleaned;
+
+  const sliced = cleaned.slice(0, maxChars);
+  const lastBoundary = Math.max(
+    sliced.lastIndexOf('।'),
+    sliced.lastIndexOf('.'),
+    sliced.lastIndexOf(','),
+    sliced.lastIndexOf(' ')
+  );
+  return (lastBoundary > maxChars * 0.5 ? sliced.slice(0, lastBoundary) : sliced).trim();
+}
+
 const app = express();
 const PORT = process.env.PORT || 3000;
 
@@ -152,53 +183,51 @@ app.post('/api/tts', async (req: Request, res: Response) => {
       return res.status(400).json({ error: 'Text required' });
     }
 
+    const safeText = sanitizeSpeechText(text);
+    if (!safeText) {
+      return res.status(400).json({ error: 'Text cannot be empty' });
+    }
+
     const apiKey = process.env.GEMINI_API_KEY;
-    if (!apiKey) {
+    if (!apiKey || apiKey === 'MY_GEMINI_API_KEY') {
       return res.status(503).json({ error: 'TTS requires GEMINI_API_KEY' });
     }
 
-    const ai = new GoogleGenAI({
-      apiKey,
-      httpOptions: {
-        headers: {
-          'User-Agent': 'aistudio-build',
-        },
-      },
-    });
-
-    const response = await ai.models.generateContent({
+    const interaction = await audioAi.interactions.create({
       model: 'gemini-3.8-flash-lite-tts',
-      contents: [
+      input: [
         {
-          role: 'user',
-          parts: [
+          type: 'text',
+          text: safeText,
+          annotations: [
             {
-              text: text.slice(0, 300), // safe limit for quick audio
-              speechMetadata: {
-                style: 'Natural, clear Indian accent pronunciation of Hindi Devanagari text',
-              },
+              type: 'speech_metadata',
+              style: 'Natural, clear, warm Indian Hindi pronunciation',
             },
           ],
         },
       ],
-      config: {
-        responseModalities: ['AUDIO'],
-        speechConfig: {
-          voiceConfig: {
-            prebuiltVoiceConfig: { voiceName: 'Kore' },
+      response_format: { type: 'audio' },
+      generation_config: {
+        speech_config: [
+          {
+            language: 'hi-IN',
+            voice: 'Kore',
           },
-        },
+        ],
       },
+      store: false,
     });
 
-    const base64Audio = response.candidates?.[0]?.content?.parts?.[0]?.inlineData?.data;
-    if (!base64Audio) {
+    const audio = interaction.output_audio;
+    if (!audio?.data) {
       return res.status(500).json({ error: 'No audio returned' });
     }
 
+    const mimeType = audio.mime_type || 'audio/wav';
     return res.json({
       success: true,
-      audioUrl: `data:audio/wav;base64,${base64Audio}`,
+      audioUrl: `data:${mimeType};base64,${audio.data}`,
     });
   } catch (error: any) {
     console.error('TTS error:', error);
