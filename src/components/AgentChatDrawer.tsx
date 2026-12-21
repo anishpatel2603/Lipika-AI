@@ -95,29 +95,29 @@ export const AgentChatDrawer: React.FC<AgentChatDrawerProps> = ({
     <div className="fixed inset-0 z-50 overflow-hidden flex justify-end">
       {/* Backdrop */}
       <div
-        className="fixed inset-0 bg-slate-900/40 backdrop-blur-xs transition-opacity"
+        className="fixed inset-0 bg-slate-900/40 dark:bg-black/60 backdrop-blur-xs transition-opacity"
         onClick={onClose}
       />
 
       {/* Drawer Panel */}
-      <div className="relative w-full max-w-md bg-white shadow-2xl flex flex-col h-full z-10 animate-in slide-in-from-right duration-200">
+      <div className="relative w-full max-w-md bg-white dark:bg-slate-900 border-l border-slate-200 dark:border-slate-800 shadow-2xl flex flex-col h-full z-10 animate-in slide-in-from-right duration-200">
         {/* Header */}
-        <div className="px-5 py-4 border-b border-slate-200 flex items-center justify-between bg-slate-50">
+        <div className="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between bg-slate-50 dark:bg-slate-800/70">
           <div className="flex items-center gap-2.5">
             <div className="w-8 h-8 rounded-xl bg-amber-600 text-white flex items-center justify-center font-devanagari font-bold">
               लि
             </div>
             <div>
-              <h3 className="font-extrabold text-sm text-slate-900 flex items-center gap-1.5">
+              <h3 className="font-extrabold text-sm text-slate-900 dark:text-slate-100 flex items-center gap-1.5">
                 <span>Lipika Agent Assistant</span>
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
               </h3>
-              <p className="text-[11px] text-slate-500">Phonetic alignment & OCR refiner</p>
+              <p className="text-[11px] text-slate-500 dark:text-slate-400">Phonetic alignment & OCR refiner</p>
             </div>
           </div>
           <button
             onClick={onClose}
-            className="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-200 transition-colors"
+            className="p-1.5 rounded-lg text-slate-400 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-100 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
@@ -125,11 +125,11 @@ export const AgentChatDrawer: React.FC<AgentChatDrawerProps> = ({
 
         {/* Current Context Card */}
         {currentOriginalText && (
-          <div className="px-4 py-2 bg-amber-50/70 border-b border-amber-200/60 text-xs">
-            <span className="text-[10px] font-bold uppercase tracking-wider text-amber-800">
+          <div className="px-4 py-2 bg-amber-50/70 dark:bg-amber-950/30 border-b border-amber-200/60 dark:border-amber-800/50 text-xs">
+            <span className="text-[10px] font-bold uppercase tracking-wider text-amber-800 dark:text-amber-300">
               Active Context:
             </span>
-            <p className="font-medium text-slate-800 truncate mt-0.5">"{currentOriginalText}"</p>
+            <p className="font-medium text-slate-800 dark:text-slate-200 truncate mt-0.5">"{currentOriginalText}"</p>
           </div>
         )}
 
@@ -144,7 +144,7 @@ export const AgentChatDrawer: React.FC<AgentChatDrawerProps> = ({
               >
                 <div
                   className={`w-7 h-7 rounded-lg flex items-center justify-center text-xs shrink-0 ${
-                    isAgent ? 'bg-amber-100 text-amber-800' : 'bg-slate-900 text-white'
+                    isAgent ? 'bg-amber-100 dark:bg-amber-950/70 text-amber-800 dark:text-amber-300' : 'bg-slate-900 dark:bg-slate-700 text-white'
                   }`}
                 >
                   {isAgent ? <Bot className="w-4 h-4" /> : <User className="w-4 h-4" />}
@@ -153,7 +153,7 @@ export const AgentChatDrawer: React.FC<AgentChatDrawerProps> = ({
                 <div
                   className={`max-w-[80%] rounded-2xl p-3.5 text-xs leading-relaxed ${
                     isAgent
-                      ? 'bg-slate-100 text-slate-900 rounded-tl-xs'
+                      ? 'bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-slate-100 rounded-tl-xs'
                       : 'bg-gradient-to-r from-amber-600 to-orange-600 text-white rounded-tr-xs shadow-xs'
                   }`}
                 >
@@ -162,11 +162,11 @@ export const AgentChatDrawer: React.FC<AgentChatDrawerProps> = ({
                   {/* If agent returned an updated transliteration snippet */}
                   {m.transliterationResult &&
                     m.transliterationResult !== currentTransliterationText && (
-                      <div className="mt-2.5 pt-2 border-t border-slate-200 bg-white/90 p-2.5 rounded-xl text-slate-900">
-                        <span className="text-[10px] font-bold text-amber-800 uppercase block mb-1">
+                      <div className="mt-2.5 pt-2 border-t border-slate-200 dark:border-slate-700 bg-white/90 dark:bg-slate-900 p-2.5 rounded-xl text-slate-900 dark:text-slate-100">
+                        <span className="text-[10px] font-bold text-amber-800 dark:text-amber-300 uppercase block mb-1">
                           लिप्यंतरण (उच्चारण • Transliteration):
                         </span>
-                        <p className="font-devanagari text-base font-bold text-slate-900">
+                        <p className="font-devanagari text-base font-bold text-slate-900 dark:text-slate-100">
                           {m.transliterationResult}
                         </p>
                         {onApplyTransliteration && (
@@ -175,7 +175,7 @@ export const AgentChatDrawer: React.FC<AgentChatDrawerProps> = ({
                               onApplyTransliteration(m.transliterationResult!);
                               onClose();
                             }}
-                            className="mt-2 w-full py-1 rounded-lg bg-amber-600 text-white text-[11px] font-bold hover:bg-amber-700 transition-colors"
+                            className="mt-2 w-full py-1 rounded-lg bg-amber-600 text-white text-[11px] font-bold hover:bg-amber-700 transition-colors cursor-pointer"
                           >
                             Apply to Workspace &rarr;
                           </button>
@@ -185,11 +185,11 @@ export const AgentChatDrawer: React.FC<AgentChatDrawerProps> = ({
 
                   {/* If agent returned an updated Hindi meaning snippet */}
                   {m.meaningResult && (
-                    <div className="mt-2 pt-2 border-t border-teal-200 bg-teal-50/90 p-2.5 rounded-xl text-teal-950">
-                      <span className="text-[10px] font-bold text-teal-800 uppercase block mb-1">
+                    <div className="mt-2 pt-2 border-t border-teal-200 dark:border-teal-800/60 bg-teal-50/90 dark:bg-teal-950/40 p-2.5 rounded-xl text-teal-950 dark:text-teal-100">
+                      <span className="text-[10px] font-bold text-teal-800 dark:text-teal-300 uppercase block mb-1">
                         हिंदी अर्थ (Hindi Meaning • अनुवाद):
                       </span>
-                      <p className="font-devanagari text-sm font-semibold text-teal-900">
+                      <p className="font-devanagari text-sm font-semibold text-teal-900 dark:text-teal-100">
                         {m.meaningResult}
                       </p>
                     </div>
@@ -200,8 +200,8 @@ export const AgentChatDrawer: React.FC<AgentChatDrawerProps> = ({
           })}
 
           {loading && (
-            <div className="flex items-center gap-2 text-xs text-slate-400">
-              <Bot className="w-4 h-4 text-amber-600 animate-pulse" />
+            <div className="flex items-center gap-2 text-xs text-slate-400 dark:text-slate-500">
+              <Bot className="w-4 h-4 text-amber-600 dark:text-amber-400 animate-pulse" />
               <span>Agent is thinking...</span>
             </div>
           )}
@@ -209,12 +209,12 @@ export const AgentChatDrawer: React.FC<AgentChatDrawerProps> = ({
         </div>
 
         {/* Suggested Prompt Chips */}
-        <div className="px-4 py-2 border-t border-slate-100 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+        <div className="px-4 py-2 border-t border-slate-100 dark:border-slate-800 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
           {SUGGESTED_PROMPTS.map((prompt, idx) => (
             <button
               key={idx}
               onClick={() => handleSendMessage(prompt)}
-              className="text-[11px] font-medium whitespace-nowrap px-2.5 py-1 rounded-full bg-slate-100 hover:bg-amber-50 text-slate-700 hover:text-amber-800 border border-slate-200 transition-colors cursor-pointer"
+              className="text-[11px] font-medium whitespace-nowrap px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-amber-50 dark:hover:bg-amber-950/40 text-slate-700 dark:text-slate-300 hover:text-amber-800 dark:hover:text-amber-300 border border-slate-200 dark:border-slate-700 transition-colors cursor-pointer"
             >
               {prompt}
             </button>
@@ -222,7 +222,7 @@ export const AgentChatDrawer: React.FC<AgentChatDrawerProps> = ({
         </div>
 
         {/* Input Bar */}
-        <div className="p-3 border-t border-slate-200 bg-white">
+        <div className="p-3 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
           <form
             onSubmit={(e) => {
               e.preventDefault();
@@ -235,7 +235,7 @@ export const AgentChatDrawer: React.FC<AgentChatDrawerProps> = ({
               value={inputValue}
               onChange={(e) => setInputValue(e.target.value)}
               placeholder="Ask agent to refine or explain..."
-              className="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-amber-500/20"
+              className="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 text-xs focus:outline-none focus:ring-2 focus:ring-amber-500/20"
             />
             <button
               type="submit"

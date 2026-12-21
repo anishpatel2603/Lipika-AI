@@ -16,6 +16,31 @@ export default function App() {
   const [activeTab, setActiveTab] = useState<'home' | 'transliterate' | 'camera' | 'history' | 'about'>('home');
   const [workspaceInitialText, setWorkspaceInitialText] = useState('');
   const [isAgentChatOpen, setIsAgentChatOpen] = useState(false);
+  const [theme, setTheme] = useState<'light' | 'dark'>(() => {
+    if (typeof window === 'undefined') return 'light';
+    const stored = window.localStorage.getItem('lipika-theme');
+    if (stored === 'dark' || stored === 'light') return stored;
+    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  });
+
+  // Apply theme class to <html> and persist preference
+  useEffect(() => {
+    const root = document.documentElement;
+    if (theme === 'dark') {
+      root.classList.add('dark');
+    } else {
+      root.classList.remove('dark');
+    }
+    try {
+      window.localStorage.setItem('lipika-theme', theme);
+    } catch {
+      // Ignore storage errors in restricted environments
+    }
+  }, [theme]);
+
+  const toggleTheme = () => {
+    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
+  };
 
   // Sync hash routing if present
   useEffect(() => {
@@ -47,12 +72,14 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FAFAFB] text-slate-900 selection:bg-amber-100 selection:text-amber-900">
+    <div className="min-h-screen flex flex-col bg-[#FAFAFB] dark:bg-slate-950 text-slate-900 dark:text-slate-100 selection:bg-amber-100 selection:text-amber-900 dark:selection:bg-amber-900/50 dark:selection:text-amber-100 transition-colors duration-200">
       {/* Navigation Bar */}
       <Navbar
         activeTab={activeTab}
         setActiveTab={handleTabChange}
         onOpenAgentChat={() => setIsAgentChatOpen(true)}
+        theme={theme}
+        onToggleTheme={toggleTheme}
       />
 
       {/* Main View Router */}
@@ -89,7 +116,7 @@ export default function App() {
       <div className="fixed bottom-6 right-6 z-30">
         <button
           onClick={() => setIsAgentChatOpen(true)}
-          className="flex items-center gap-2 px-4 py-3 rounded-full bg-slate-900 hover:bg-slate-800 text-white font-semibold text-xs shadow-xl shadow-slate-900/20 hover:scale-105 active:scale-95 transition-all cursor-pointer border border-slate-700/50"
+          className="flex items-center gap-2 px-4 py-3 rounded-full bg-slate-900 hover:bg-slate-800 dark:bg-slate-800 dark:hover:bg-slate-700 text-white font-semibold text-xs shadow-xl shadow-slate-900/20 dark:shadow-black/50 hover:scale-105 active:scale-95 transition-all cursor-pointer border border-slate-700/50 dark:border-slate-600/70"
         >
           <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
           <MessageSquareText className="w-4 h-4 text-amber-400" />

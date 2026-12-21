@@ -401,22 +401,22 @@ export const CameraWorkspace: React.FC = () => {
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
       {/* Header */}
       <div className="mb-8">
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-50 text-amber-800 text-xs font-bold uppercase tracking-wider mb-2 border border-amber-200/60">
-          <ScanText className="w-3.5 h-3.5 text-amber-600" />
+        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-50 dark:bg-amber-950/50 text-amber-800 dark:text-amber-300 text-xs font-bold uppercase tracking-wider mb-2 border border-amber-200/60 dark:border-amber-800/60">
+          <ScanText className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
           <span>Multimodal OCR + Vision Pipeline</span>
         </div>
-        <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+        <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-slate-100 tracking-tight">
           Camera & Image OCR Transliteration
         </h1>
-        <p className="text-sm text-slate-600 mt-1 max-w-2xl">
+        <p className="text-sm text-slate-600 dark:text-slate-300 mt-1 max-w-2xl">
           Point your camera at any signboard, poster, notice, or textbook. Lipika AI extracts English text and transliterates it into natural Hindi script.
         </p>
       </div>
 
       {/* Error Alert */}
       {(errorMessage || cameraError) && (
-        <div className="mb-6 p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-sm flex items-start gap-3">
-          <AlertCircle className="w-5 h-5 text-rose-600 shrink-0 mt-0.5" />
+        <div className="mb-6 p-4 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800/60 text-rose-800 dark:text-rose-200 text-sm flex items-start gap-3">
+          <AlertCircle className="w-5 h-5 text-rose-600 dark:text-rose-400 shrink-0 mt-0.5" />
           <div className="flex-1">
             <p className="font-semibold">{errorMessage || cameraError}</p>
           </div>
@@ -425,7 +425,7 @@ export const CameraWorkspace: React.FC = () => {
               setErrorMessage(null);
               setCameraError(null);
             }}
-            className="text-xs font-bold text-rose-600 hover:text-rose-900"
+            className="text-xs font-bold text-rose-600 dark:text-rose-400 hover:text-rose-900 dark:hover:text-rose-200 cursor-pointer"
           >
             Dismiss
           </button>
@@ -434,7 +434,7 @@ export const CameraWorkspace: React.FC = () => {
 
       {/* Mode Switcher Tabs */}
       <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
-        <div className="flex items-center gap-1 bg-slate-100 p-1 rounded-xl border border-slate-200">
+        <div className="flex items-center gap-1 bg-slate-100 dark:bg-slate-800 p-1 rounded-xl border border-slate-200 dark:border-slate-700">
           <button
             onClick={() => {
               setActiveMode('upload');
@@ -442,11 +442,11 @@ export const CameraWorkspace: React.FC = () => {
             }}
             className={`flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-bold transition-all cursor-pointer ${
               activeMode === 'upload'
-                ? 'bg-white text-slate-900 shadow-xs'
-                : 'text-slate-600 hover:text-slate-900'
+                ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 shadow-xs'
+                : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
             }`}
           >
-            <Upload className="w-4 h-4 text-amber-600" />
+            <Upload className="w-4 h-4 text-amber-600 dark:text-amber-400" />
             <span>Upload Photo</span>
           </button>
           <button
@@ -456,36 +456,36 @@ export const CameraWorkspace: React.FC = () => {
             }}
             className={`flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-bold transition-all cursor-pointer ${
               activeMode === 'camera'
-                ? 'bg-white text-slate-900 shadow-xs'
-                : 'text-slate-600 hover:text-slate-900'
+                ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 shadow-xs'
+                : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
             }`}
           >
-            <Camera className="w-4 h-4 text-amber-600" />
+            <Camera className="w-4 h-4 text-amber-600 dark:text-amber-400" />
             <span>Live Camera</span>
           </button>
         </div>
 
         {/* Demo Presets Chips */}
         <div className="flex items-center gap-1.5 flex-wrap">
-          <span className="text-xs font-semibold text-slate-500 mr-1 flex items-center gap-1">
-            <Sparkles className="w-3 h-3 text-amber-600" />
+          <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 mr-1 flex items-center gap-1">
+            <Sparkles className="w-3 h-3 text-amber-600 dark:text-amber-400" />
             Try Demo Signboards:
           </span>
           <button
             onClick={() => handleLoadSample('mumbai')}
-            className="px-2.5 py-1 rounded-lg text-xs font-medium bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100 transition-colors"
+            className="px-2.5 py-1 rounded-lg text-xs font-medium bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/60 hover:bg-emerald-100 dark:hover:bg-emerald-900/50 transition-colors cursor-pointer"
           >
             Mumbai Signboard
           </button>
           <button
             onClick={() => handleLoadSample('csdept')}
-            className="px-2.5 py-1 rounded-lg text-xs font-medium bg-sky-50 text-sky-800 border border-sky-200 hover:bg-sky-100 transition-colors"
+            className="px-2.5 py-1 rounded-lg text-xs font-medium bg-sky-50 dark:bg-sky-950/40 text-sky-800 dark:text-sky-300 border border-sky-200 dark:border-sky-800/60 hover:bg-sky-100 dark:hover:bg-sky-900/50 transition-colors cursor-pointer"
           >
             Pillai Dept Notice
           </button>
           <button
             onClick={() => handleLoadSample('traffic')}
-            className="px-2.5 py-1 rounded-lg text-xs font-medium bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 transition-colors"
+            className="px-2.5 py-1 rounded-lg text-xs font-medium bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800/60 hover:bg-amber-100 dark:hover:bg-amber-900/50 transition-colors cursor-pointer"
           >
             Smart Traffic Board
           </button>
@@ -494,7 +494,7 @@ export const CameraWorkspace: React.FC = () => {
 
       {/* Capture / Upload Area (when no image is captured yet) */}
       {!rawImage && (
-        <div className="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-10 mb-8">
+        <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm p-6 sm:p-10 mb-8">
           {activeMode === 'camera' ? (
             <div className="max-w-2xl mx-auto flex flex-col items-center">
               {/* Camera Video Viewport */}
@@ -533,7 +533,7 @@ export const CameraWorkspace: React.FC = () => {
                 <div className="mt-6 flex items-center justify-center gap-6">
                   <button
                     onClick={handleToggleFacingMode}
-                    className="p-3.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors"
+                    className="p-3.5 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors cursor-pointer"
                     title="Switch camera (front/rear)"
                   >
                     <FlipHorizontal className="w-5 h-5" />
@@ -549,7 +549,7 @@ export const CameraWorkspace: React.FC = () => {
 
                   <button
                     onClick={stopCamera}
-                    className="p-3.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors"
+                    className="p-3.5 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors cursor-pointer"
                     title="Cancel camera"
                   >
                     <X className="w-5 h-5" />
@@ -574,8 +574,8 @@ export const CameraWorkspace: React.FC = () => {
               }}
               className={`max-w-2xl mx-auto p-10 border-2 border-dashed rounded-3xl text-center flex flex-col items-center justify-center transition-all ${
                 isDragging
-                  ? 'border-amber-500 bg-amber-50/50 scale-[1.01]'
-                  : 'border-slate-300 hover:border-slate-400 bg-slate-50/50'
+                  ? 'border-amber-500 bg-amber-50/50 dark:bg-amber-950/30 scale-[1.01]'
+                  : 'border-slate-300 dark:border-slate-700 hover:border-slate-400 dark:hover:border-slate-600 bg-slate-50/50 dark:bg-slate-800/40'
               }`}
             >
               <input
@@ -590,14 +590,14 @@ export const CameraWorkspace: React.FC = () => {
                 }}
               />
 
-              <div className="w-16 h-16 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center mb-4 shadow-xs">
+              <div className="w-16 h-16 rounded-2xl bg-amber-100 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 flex items-center justify-center mb-4 shadow-xs">
                 <Upload className="w-8 h-8" />
               </div>
 
-              <h3 className="text-lg font-bold text-slate-900">
+              <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100">
                 Drag and drop your image here
               </h3>
-              <p className="mt-1 text-sm text-slate-500 max-w-sm">
+              <p className="mt-1 text-sm text-slate-500 dark:text-slate-400 max-w-sm">
                 Supports JPG, PNG, or WEBP up to 10MB. Ideal for signboards, notices, menus, and book pages.
               </p>
 
@@ -613,7 +613,7 @@ export const CameraWorkspace: React.FC = () => {
                     setActiveMode('camera');
                     startCamera();
                   }}
-                  className="px-5 py-2.5 rounded-xl bg-white border border-slate-300 hover:bg-slate-50 text-slate-800 text-sm font-semibold transition-colors cursor-pointer"
+                  className="px-5 py-2.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 text-sm font-semibold transition-colors cursor-pointer"
                 >
                   Or Open Camera
                 </button>
@@ -627,18 +627,18 @@ export const CameraWorkspace: React.FC = () => {
       {rawImage && (
         <div className="space-y-6">
           {/* Top Control Bar */}
-          <div className="p-4 bg-white rounded-2xl border border-slate-200/90 shadow-xs flex flex-wrap items-center justify-between gap-3">
+          <div className="p-4 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-3">
-              <span className="text-xs font-bold uppercase tracking-wider text-slate-500">
+              <span className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                 Image Status:
               </span>
-              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/60">
                 <CheckCircle2 className="w-3.5 h-3.5" />
                 Image Loaded
               </span>
               {ocrConfidence !== null && (
-                <span className="text-xs font-medium text-slate-500">
-                  OCR Accuracy: <strong>{Math.round(ocrConfidence * 100)}%</strong>
+                <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
+                  OCR Accuracy: <strong className="text-slate-800 dark:text-slate-200">{Math.round(ocrConfidence * 100)}%</strong>
                 </span>
               )}
             </div>
@@ -648,19 +648,19 @@ export const CameraWorkspace: React.FC = () => {
                 onClick={() => setShowFilters(!showFilters)}
                 className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors cursor-pointer ${
                   showFilters
-                    ? 'bg-amber-100 text-amber-900 border-amber-300'
-                    : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
+                    ? 'bg-amber-100 dark:bg-amber-950/60 text-amber-900 dark:text-amber-300 border-amber-300 dark:border-amber-700'
+                    : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700'
                 }`}
               >
-                <Sliders className="w-3.5 h-3.5 text-amber-600" />
+                <Sliders className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
                 <span>Image Preprocessing</span>
               </button>
 
               <button
                 onClick={handleRetake}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 transition-colors cursor-pointer"
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors cursor-pointer"
               >
-                <RefreshCw className="w-3.5 h-3.5 text-slate-500" />
+                <RefreshCw className="w-3.5 h-3.5 text-slate-500 dark:text-slate-400" />
                 <span>Retake / Change Photo</span>
               </button>
             </div>
@@ -668,22 +668,22 @@ export const CameraWorkspace: React.FC = () => {
 
           {/* Collapsible Preprocessing Controls */}
           {showFilters && (
-            <div className="p-5 bg-white rounded-2xl border border-amber-200 shadow-sm animate-in fade-in duration-150">
-              <div className="flex items-center justify-between mb-4 pb-2 border-b border-slate-100">
+            <div className="p-5 bg-white dark:bg-slate-900 rounded-2xl border border-amber-200 dark:border-amber-800/60 shadow-sm animate-in fade-in duration-150">
+              <div className="flex items-center justify-between mb-4 pb-2 border-b border-slate-100 dark:border-slate-800">
                 <div className="flex items-center gap-2">
-                  <Sliders className="w-4 h-4 text-amber-600" />
-                  <h4 className="text-xs font-bold uppercase tracking-wider text-slate-900">
+                  <Sliders className="w-4 h-4 text-amber-600 dark:text-amber-400" />
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-slate-900 dark:text-slate-100">
                     Pre-OCR Image Quality Filters
                   </h4>
                 </div>
-                <span className="text-xs text-slate-400">
+                <span className="text-xs text-slate-400 dark:text-slate-500">
                   Improves character contrast on reflective or poorly lit signs
                 </span>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
                 <div>
-                  <label className="text-xs font-semibold text-slate-700 block mb-1.5">
+                  <label className="text-xs font-semibold text-slate-700 dark:text-slate-300 block mb-1.5">
                     Contrast Boost: {filterOptions.contrast}%
                   </label>
                   <input
@@ -699,7 +699,7 @@ export const CameraWorkspace: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="text-xs font-semibold text-slate-700 block mb-1.5">
+                  <label className="text-xs font-semibold text-slate-700 dark:text-slate-300 block mb-1.5">
                     Brightness: {filterOptions.brightness}%
                   </label>
                   <input
@@ -722,10 +722,10 @@ export const CameraWorkspace: React.FC = () => {
                         grayscale: !filterOptions.grayscale,
                       })
                     }
-                    className={`flex-1 py-2 px-3 rounded-lg text-xs font-semibold border transition-colors ${
+                    className={`flex-1 py-2 px-3 rounded-lg text-xs font-semibold border transition-colors cursor-pointer ${
                       filterOptions.grayscale
-                        ? 'bg-amber-50 text-amber-800 border-amber-300'
-                        : 'bg-slate-50 text-slate-600 border-slate-200'
+                        ? 'bg-amber-50 dark:bg-amber-950/50 text-amber-800 dark:text-amber-300 border-amber-300 dark:border-amber-700'
+                        : 'bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700'
                     }`}
                   >
                     Grayscale: {filterOptions.grayscale ? 'ON' : 'OFF'}
@@ -737,7 +737,7 @@ export const CameraWorkspace: React.FC = () => {
                         runOcrPipeline(rawImage, processedImage);
                       }
                     }}
-                    className="py-2 px-4 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold shadow-xs cursor-pointer"
+                    className="py-2 px-4 rounded-lg bg-slate-900 dark:bg-amber-600 hover:bg-slate-800 dark:hover:bg-amber-500 text-white text-xs font-bold shadow-xs cursor-pointer"
                   >
                     Re-run OCR
                   </button>
@@ -749,29 +749,29 @@ export const CameraWorkspace: React.FC = () => {
           {/* Two-Column OCR Split View: Image on Left, Editable Text on Right */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
             {/* LEFT: Image Preview (with Original / Processed toggle) */}
-            <div className="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs">
-              <div className="px-5 py-3.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
-                <span className="text-xs font-bold uppercase tracking-wider text-slate-600 flex items-center gap-2">
-                  <Eye className="w-3.5 h-3.5 text-slate-400" />
+            <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-xs">
+              <div className="px-5 py-3.5 bg-slate-50 dark:bg-slate-800/70 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+                <span className="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 flex items-center gap-2">
+                  <Eye className="w-3.5 h-3.5 text-slate-400 dark:text-slate-500" />
                   Captured Image
                 </span>
-                <div className="flex items-center gap-1 bg-white p-1 rounded-lg border border-slate-200 text-xs">
+                <div className="flex items-center gap-1 bg-white dark:bg-slate-900 p-1 rounded-lg border border-slate-200 dark:border-slate-700 text-xs">
                   <button
                     onClick={() => setActiveImageTab('original')}
-                    className={`px-2.5 py-0.5 rounded-md font-semibold transition-colors ${
+                    className={`px-2.5 py-0.5 rounded-md font-semibold transition-colors cursor-pointer ${
                       activeImageTab === 'original'
                         ? 'bg-amber-600 text-white shadow-xs'
-                        : 'text-slate-600 hover:text-slate-900'
+                        : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
                     }`}
                   >
                     Original
                   </button>
                   <button
                     onClick={() => setActiveImageTab('processed')}
-                    className={`px-2.5 py-0.5 rounded-md font-semibold transition-colors ${
+                    className={`px-2.5 py-0.5 rounded-md font-semibold transition-colors cursor-pointer ${
                       activeImageTab === 'processed'
                         ? 'bg-amber-600 text-white shadow-xs'
-                        : 'text-slate-600 hover:text-slate-900'
+                        : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
                     }`}
                   >
                     Processed
@@ -787,22 +787,22 @@ export const CameraWorkspace: React.FC = () => {
                 />
               </div>
 
-              <div className="px-5 py-3 bg-slate-50 border-t border-slate-200 text-xs text-slate-500 flex items-center justify-between">
+              <div className="px-5 py-3 bg-slate-50 dark:bg-slate-800/70 border-t border-slate-200 dark:border-slate-800 text-xs text-slate-500 dark:text-slate-400 flex items-center justify-between">
                 <span>Displaying {activeImageTab} visual</span>
                 <span>Ready for OCR extraction</span>
               </div>
             </div>
 
             {/* RIGHT: Detected Text (Editable textarea) & Transliterate Action */}
-            <div className="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs flex flex-col min-h-[460px]">
-              <div className="px-5 py-3.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+            <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-xs flex flex-col min-h-[460px]">
+              <div className="px-5 py-3.5 bg-slate-50 dark:bg-slate-800/70 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <ScanText className="w-4 h-4 text-amber-600" />
-                  <span className="text-xs font-bold uppercase tracking-wider text-slate-800">
+                  <ScanText className="w-4 h-4 text-amber-600 dark:text-amber-400" />
+                  <span className="text-xs font-bold uppercase tracking-wider text-slate-800 dark:text-slate-200">
                     Detected Text (Editable)
                   </span>
                 </div>
-                <span className="text-[11px] font-semibold text-slate-400">
+                <span className="text-[11px] font-semibold text-slate-400 dark:text-slate-500">
                   Review & correct OCR before transliterating
                 </span>
               </div>
@@ -811,31 +811,31 @@ export const CameraWorkspace: React.FC = () => {
                 {isOcrProcessing ? (
                   <div className="flex-1 flex flex-col items-center justify-center text-center p-8">
                     <div className="w-10 h-10 border-3 border-amber-600/30 border-t-amber-600 rounded-full animate-spin mb-3" />
-                    <p className="text-sm font-bold text-slate-800">{ocrProgressText}</p>
-                    <p className="text-xs text-slate-400 mt-1">Analyzing character geometries...</p>
+                    <p className="text-sm font-bold text-slate-800 dark:text-slate-200">{ocrProgressText}</p>
+                    <p className="text-xs text-slate-400 dark:text-slate-500 mt-1">Analyzing character geometries...</p>
                   </div>
                 ) : (
                   <>
-                    <label className="text-xs font-semibold text-slate-500 mb-1.5 flex items-center gap-1">
-                      <Pencil className="w-3 h-3 text-amber-600" />
+                    <label className="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1.5 flex items-center gap-1">
+                      <Pencil className="w-3 h-3 text-amber-600 dark:text-amber-400" />
                       Extracted Text:
                     </label>
                     <textarea
                       value={detectedText}
                       onChange={(e) => setDetectedText(e.target.value)}
                       placeholder="OCR detected text will appear here. You can manually tweak any mistyped words..."
-                      className="w-full flex-1 resize-none border border-slate-200 rounded-xl p-3.5 text-slate-900 text-base font-mono leading-relaxed focus:outline-none focus:ring-2 focus:ring-amber-500/20"
+                      className="w-full flex-1 resize-none border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 rounded-xl p-3.5 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 text-base font-mono leading-relaxed focus:outline-none focus:ring-2 focus:ring-amber-500/20"
                       rows={8}
                     />
-                    <p className="text-[11px] text-slate-400 mt-2">
+                    <p className="text-[11px] text-slate-400 dark:text-slate-500 mt-2">
                       Tip: If OCR made a typo (e.g. "Welc0me" instead of "Welcome"), edit it above before transliteration.
                     </p>
                   </>
                 )}
               </div>
 
-              <div className="px-5 py-4 bg-slate-50 border-t border-slate-200 flex items-center justify-between">
-                <div className="text-xs text-slate-500">
+              <div className="px-5 py-4 bg-slate-50 dark:bg-slate-800/70 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between">
+                <div className="text-xs text-slate-500 dark:text-slate-400">
                   {detectedText.trim() ? detectedText.trim().split(/\s+/).length : 0} words extracted
                 </div>
 
@@ -862,17 +862,17 @@ export const CameraWorkspace: React.FC = () => {
 
           {/* FINAL RESULT CARD: Devanagari Hindi Transliteration */}
           {transliteratedText && (
-            <div className="p-6 sm:p-8 bg-white rounded-3xl border-2 border-amber-200 shadow-md">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 mb-4 border-b border-amber-100">
+            <div className="p-6 sm:p-8 bg-white dark:bg-slate-900 rounded-3xl border-2 border-amber-200 dark:border-amber-800/70 shadow-md">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 mb-4 border-b border-amber-100 dark:border-slate-800">
                 <div className="flex items-center gap-2">
                   <span className="w-8 h-8 rounded-lg bg-amber-600 text-white font-devanagari font-bold flex items-center justify-center text-lg shadow-xs">
                     लि
                   </span>
                   <div>
-                    <h3 className="font-extrabold text-slate-900 text-lg">
+                    <h3 className="font-extrabold text-slate-900 dark:text-slate-100 text-lg">
                       AI Transliterated Output
                     </h3>
-                    <p className="text-xs text-slate-500">
+                    <p className="text-xs text-slate-500 dark:text-slate-400">
                       Preserves phonetic pronunciation in natural Devanagari script
                     </p>
                   </div>
@@ -880,12 +880,12 @@ export const CameraWorkspace: React.FC = () => {
 
                 <div className="flex items-center gap-2 flex-wrap">
                   {ocrConfidence !== null && (
-                    <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 border border-slate-200">
+                    <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
                       OCR: {Math.round(ocrConfidence * 100)}%
                     </span>
                   )}
                   {transliterationConfidence !== null && (
-                    <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200">
+                    <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 dark:bg-emerald-950/50 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/60">
                       Transliteration: High ({Math.round(transliterationConfidence * 100)}%)
                     </span>
                   )}
@@ -895,37 +895,37 @@ export const CameraWorkspace: React.FC = () => {
               {/* Dual Cards: Transliteration & Hindi Meaning */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
                 {/* 1. Transliteration Card */}
-                <div className="p-5 rounded-2xl bg-amber-50/60 border border-amber-200/90 flex flex-col justify-between">
+                <div className="p-5 rounded-2xl bg-amber-50/60 dark:bg-amber-950/30 border border-amber-200/90 dark:border-amber-800/60 flex flex-col justify-between">
                   <div>
-                    <div className="flex items-center justify-between pb-2 mb-3 border-b border-amber-200/50">
-                      <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-amber-800">
-                        <Sparkles className="w-3.5 h-3.5 text-amber-600" />
+                    <div className="flex items-center justify-between pb-2 mb-3 border-b border-amber-200/50 dark:border-amber-800/40">
+                      <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-amber-800 dark:text-amber-300">
+                        <Sparkles className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
                         <span>लिप्यंतरण (उच्चारण)</span>
                       </div>
                       <div className="flex items-center gap-1">
                         <button
                           onClick={handleSpeak}
-                          className="flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold text-amber-800 bg-amber-100 hover:bg-amber-200 transition-colors"
+                          className="flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold text-amber-800 dark:text-amber-200 bg-amber-100 dark:bg-amber-900/50 hover:bg-amber-200 dark:hover:bg-amber-900/80 transition-colors cursor-pointer"
                           title="Listen to pronunciation"
                         >
                           {isPlayingAudio ? (
                             <>
-                              <VolumeX className="w-3 h-3 text-amber-800 animate-pulse" />
+                              <VolumeX className="w-3 h-3 text-amber-800 dark:text-amber-200 animate-pulse" />
                               <span>Stop</span>
                             </>
                           ) : (
                             <>
-                              <Volume2 className="w-3 h-3 text-amber-800" />
+                              <Volume2 className="w-3 h-3 text-amber-800 dark:text-amber-200" />
                               <span>Speak</span>
                             </>
                           )}
                         </button>
                         <button
                           onClick={handleCopy}
-                          className={`flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold transition-all ${
+                          className={`flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
                             copied
                               ? 'bg-emerald-600 text-white'
-                              : 'bg-white text-slate-700 hover:bg-amber-100/60 border border-amber-200/60'
+                              : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-amber-100/60 dark:hover:bg-slate-700 border border-amber-200/60 dark:border-slate-700'
                           }`}
                           title="Copy transliteration"
                         >
@@ -934,38 +934,38 @@ export const CameraWorkspace: React.FC = () => {
                       </div>
                     </div>
 
-                    <p className="font-devanagari text-2xl font-bold text-slate-900 leading-relaxed whitespace-pre-wrap">
+                    <p className="font-devanagari text-2xl font-bold text-slate-900 dark:text-slate-100 leading-relaxed whitespace-pre-wrap">
                       {transliteratedText}
                     </p>
                   </div>
-                  <p className="text-[11px] text-amber-700/80 mt-3 font-medium">
+                  <p className="text-[11px] text-amber-700/80 dark:text-amber-300/80 mt-3 font-medium">
                     Native Devanagari phonetic pronunciation for signage.
                   </p>
                 </div>
 
                 {/* 2. Hindi Meaning Card */}
-                <div className="p-5 rounded-2xl bg-teal-50/70 border border-teal-200 flex flex-col justify-between">
+                <div className="p-5 rounded-2xl bg-teal-50/70 dark:bg-teal-950/35 border border-teal-200 dark:border-teal-800/60 flex flex-col justify-between">
                   <div>
-                    <div className="flex items-center justify-between pb-2 mb-3 border-b border-teal-200/50">
-                      <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-teal-800">
-                        <BookOpen className="w-3.5 h-3.5 text-teal-600" />
+                    <div className="flex items-center justify-between pb-2 mb-3 border-b border-teal-200/50 dark:border-teal-800/40">
+                      <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-teal-800 dark:text-teal-300">
+                        <BookOpen className="w-3.5 h-3.5 text-teal-600 dark:text-teal-400" />
                         <span>हिंदी अर्थ (Meaning / अनुवाद)</span>
                       </div>
                       <div className="flex items-center gap-1">
                         <button
                           onClick={handleSpeakMeaning}
                           disabled={!meaningText}
-                          className="flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold text-teal-800 bg-teal-100 hover:bg-teal-200 transition-colors disabled:opacity-40"
+                          className="flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold text-teal-800 dark:text-teal-200 bg-teal-100 dark:bg-teal-900/50 hover:bg-teal-200 dark:hover:bg-teal-900/80 transition-colors disabled:opacity-40 cursor-pointer"
                           title="Listen to Hindi meaning"
                         >
                           {isPlayingMeaningAudio ? (
                             <>
-                              <VolumeX className="w-3 h-3 text-teal-800 animate-pulse" />
+                              <VolumeX className="w-3 h-3 text-teal-800 dark:text-teal-200 animate-pulse" />
                               <span>Stop</span>
                             </>
                           ) : (
                             <>
-                              <Volume2 className="w-3 h-3 text-teal-800" />
+                              <Volume2 className="w-3 h-3 text-teal-800 dark:text-teal-200" />
                               <span>Speak</span>
                             </>
                           )}
@@ -973,10 +973,10 @@ export const CameraWorkspace: React.FC = () => {
                         <button
                           onClick={handleCopyMeaning}
                           disabled={!meaningText}
-                          className={`flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold transition-all ${
+                          className={`flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
                             meaningCopied
                               ? 'bg-emerald-600 text-white'
-                              : 'bg-white text-slate-700 hover:bg-teal-100/60 border border-teal-200/60 disabled:opacity-40'
+                              : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-teal-100/60 dark:hover:bg-slate-700 border border-teal-200/60 dark:border-slate-700 disabled:opacity-40'
                           }`}
                           title="Copy Hindi meaning"
                         >
@@ -985,40 +985,40 @@ export const CameraWorkspace: React.FC = () => {
                       </div>
                     </div>
 
-                    <p className="font-devanagari text-2xl font-bold text-teal-950 leading-relaxed whitespace-pre-wrap">
+                    <p className="font-devanagari text-2xl font-bold text-teal-950 dark:text-teal-100 leading-relaxed whitespace-pre-wrap">
                       {meaningText || (
-                        <span className="text-slate-400 text-base font-normal italic">
+                        <span className="text-slate-400 dark:text-slate-500 text-base font-normal italic">
                           अर्थ निकाला जा रहा है... (Translating...)
                         </span>
                       )}
                     </p>
                   </div>
-                  <p className="text-[11px] text-teal-700/80 mt-3 font-medium">
+                  <p className="text-[11px] text-teal-700/80 dark:text-teal-300/80 mt-3 font-medium">
                     Actual Hindi translation & definition of the extracted text.
                   </p>
                 </div>
               </div>
 
               {/* Action Toolbar */}
-              <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-100">
-                <div className="text-xs text-slate-500 font-medium">
+              <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-100 dark:border-slate-800">
+                <div className="text-xs text-slate-500 dark:text-slate-400 font-medium">
                   उच्चारण एवं हिंदी अर्थ दोनों सहेजे गए हैं
                 </div>
 
                 <div className="flex items-center gap-2">
                   <button
                     onClick={() => downloadAsTxt(detectedText, transliteratedText, 'camera', meaningText)}
-                    className="flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-semibold bg-white text-slate-700 border border-slate-300 hover:bg-slate-50 cursor-pointer"
+                    className="flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-semibold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700 cursor-pointer"
                   >
-                    <FileText className="w-3.5 h-3.5 text-slate-500" />
+                    <FileText className="w-3.5 h-3.5 text-slate-500 dark:text-slate-400" />
                     <span>TXT</span>
                   </button>
 
                   <button
                     onClick={() => downloadAsPdf(detectedText, transliteratedText, transliterationConfidence || 0.95, 'camera', meaningText)}
-                    className="flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-semibold bg-white text-slate-700 border border-slate-300 hover:bg-slate-50 cursor-pointer"
+                    className="flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-semibold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700 cursor-pointer"
                   >
-                    <FileCheck2 className="w-3.5 h-3.5 text-rose-600" />
+                    <FileCheck2 className="w-3.5 h-3.5 text-rose-600 dark:text-rose-400" />
                     <span>PDF</span>
                   </button>
 
@@ -1029,9 +1029,9 @@ export const CameraWorkspace: React.FC = () => {
                         : `${detectedText}\n\n→\n\n${transliteratedText}`;
                       shareResult('Hindi Transliteration & Meaning', shareBody);
                     }}
-                    className="flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-semibold bg-white text-slate-700 border border-slate-300 hover:bg-slate-50 cursor-pointer"
+                    className="flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-semibold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700 cursor-pointer"
                   >
-                    <Share2 className="w-3.5 h-3.5 text-slate-500" />
+                    <Share2 className="w-3.5 h-3.5 text-slate-500 dark:text-slate-400" />
                     <span>Share</span>
                   </button>
                 </div>

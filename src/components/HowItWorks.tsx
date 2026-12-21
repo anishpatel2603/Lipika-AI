@@ -38,16 +38,16 @@ export const HowItWorks: React.FC = () => {
   ];
 
   return (
-    <section className="py-16 sm:py-20 bg-white border-b border-slate-200/80">
+    <section className="py-16 sm:py-20 bg-white dark:bg-slate-900 border-b border-slate-200/80 dark:border-slate-800 transition-colors duration-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto mb-14">
-          <span className="text-xs font-bold uppercase tracking-wider text-amber-700 bg-amber-50 px-3 py-1 rounded-full border border-amber-200/70">
+          <span className="text-xs font-bold uppercase tracking-wider text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/50 px-3 py-1 rounded-full border border-amber-200/70 dark:border-amber-800/60">
             Intelligent Pipeline
           </span>
-          <h2 className="mt-4 text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+          <h2 className="mt-4 text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-slate-100 tracking-tight">
             How Lipika AI Works
           </h2>
-          <p className="mt-3 text-base sm:text-lg text-slate-600">
+          <p className="mt-3 text-base sm:text-lg text-slate-600 dark:text-slate-300">
             From physical signboard to natural Devanagari reading in four transparent steps.
           </p>
         </div>
@@ -58,31 +58,31 @@ export const HowItWorks: React.FC = () => {
             return (
               <div
                 key={s.step}
-                className="relative bg-slate-50/70 rounded-2xl p-6 border border-slate-200/80 hover:border-amber-300 hover:bg-white hover:shadow-md transition-all duration-200 flex flex-col justify-between group"
+                className="relative bg-slate-50/70 dark:bg-slate-800/50 rounded-2xl p-6 border border-slate-200/80 dark:border-slate-700/80 hover:border-amber-300 dark:hover:border-amber-600/70 hover:bg-white dark:hover:bg-slate-800 hover:shadow-md transition-all duration-200 flex flex-col justify-between group"
               >
                 <div>
                   <div className="flex items-center justify-between mb-4">
-                    <span className="font-mono text-2xl font-black text-amber-600/40 group-hover:text-amber-600 transition-colors">
+                    <span className="font-mono text-2xl font-black text-amber-600/40 dark:text-amber-400/50 group-hover:text-amber-600 dark:group-hover:text-amber-400 transition-colors">
                       {s.step}
                     </span>
-                    <div className="w-10 h-10 rounded-xl bg-white border border-slate-200 flex items-center justify-center text-slate-700 group-hover:text-amber-600 group-hover:border-amber-200 shadow-xs transition-colors">
+                    <div className="w-10 h-10 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 flex items-center justify-center text-slate-700 dark:text-slate-300 group-hover:text-amber-600 dark:group-hover:text-amber-400 group-hover:border-amber-200 dark:group-hover:border-amber-700 shadow-xs transition-colors">
                       <Icon className="w-5 h-5" />
                     </div>
                   </div>
 
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-amber-800 bg-amber-100/60 px-2 py-0.5 rounded-md">
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-amber-800 dark:text-amber-300 bg-amber-100/60 dark:bg-amber-950/60 px-2 py-0.5 rounded-md">
                     {s.tag}
                   </span>
 
-                  <h3 className="mt-3 text-lg font-bold text-slate-900 group-hover:text-amber-700 transition-colors">
+                  <h3 className="mt-3 text-lg font-bold text-slate-900 dark:text-slate-100 group-hover:text-amber-700 dark:group-hover:text-amber-400 transition-colors">
                     {s.title}
                   </h3>
-                  <p className="text-xs font-semibold text-slate-500 mb-2">{s.subtitle}</p>
+                  <p className="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-2">{s.subtitle}</p>
 
-                  <p className="text-sm text-slate-600 leading-relaxed">{s.description}</p>
+                  <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">{s.description}</p>
                 </div>
 
-                <div className="mt-5 pt-3 border-t border-slate-200/60 flex items-center gap-1 text-[11px] font-medium text-emerald-700">
+                <div className="mt-5 pt-3 border-t border-slate-200/60 dark:border-slate-700/60 flex items-center gap-1 text-[11px] font-medium text-emerald-700 dark:text-emerald-400">
                   <Check className="w-3.5 h-3.5" />
                   <span>Verified step in pipeline</span>
                 </div>
